@@ -1,442 +1,248 @@
-\# Real-Time Human Detection System using YOLOv8 and OpenCV
+# Real-Time Human Detection System using YOLOv8 and OpenCV
+
+## Project Description
+
+This project demonstrates real-time human detection using the YOLOv8 deep learning model and OpenCV. The system captures live video from a webcam, detects human presence, displays detection results on the screen, and sends a serial signal to an external controller for further actions.
 
 
+# Software Requirements
 
-\## Project Description
+Before starting the project, install the following software.
 
+## 1. Arduino IDE
 
+Arduino IDE is used to upload the firmware to the controller.
 
-This project demonstrates real-time human detection using the YOLOv8 deep learning model and OpenCV. The system captures live video from a webcam, detects human presence, displays the detection result on the screen, and sends a serial signal to an external controller for further action.
-
-
-
-
-
-
-
-\# Software Requirements
-
-
-
-Before starting, install the following software.
-
-
-
-\## 1. Arduino IDE
+Download Link:
 
 https://www.arduino.cc/en/software
 
-\## 2. Visual Studio Code (VS Code)
+---
+
+## 2. Visual Studio Code (VS Code)
+
+VS Code is used for writing and running the Python program.
+
+Download Link:
 
 https://code.visualstudio.com/
 
+---
 
+# Python Library Installation
 
+Open Command Prompt and install the required Python libraries.
 
-
-
-
-
-
-\# Open Command Prompt and install the required libraries.
-
-
-
-\## Step 1: Install OpenCV
-
-
+## Step 1: Install OpenCV
 
 ```bash
-
 pip install opencv-python
-
 ```
 
+OpenCV is used to access the webcam and process video frames.
 
+---
 
-OpenCV is used to access the webcam and display video frames.
-
-
-
-\---
-
-
-
-\## Step 2: Install YOLOv8 (Ultralytics)
-
-
+## Step 2: Install YOLOv8 (Ultralytics)
 
 ```bash
-
 pip install ultralytics
-
 ```
 
+Ultralytics provides the YOLOv8 model used for human detection.
 
+---
 
-\## Step 3: Install PySerial
-
-
+## Step 3: Install PySerial
 
 ```bash
-
 pip install pyserial
-
 ```
 
+PySerial is used for serial communication between Python and the controller.
 
+---
 
-\# Finding the COM Port
+# Finding the COM Port
 
+Before running the project, identify the COM port of your controller.
 
+## Procedure
 
-Before running the project, identify the COM port of your board.
+1. Connect the controller to your computer.
+2. Press **Windows + X**.
+3. Select **Device Manager**.
+4. Expand **Ports (COM & LPT)**.
+5. Note the COM port number.
 
+### Device Manager
 
+![Device Manager](./images/Devicemanager.png)
 
-\## Procedure
+*Here you can view all connected devices and their assigned COM ports.*
 
+---
 
-
-1\. Connect the board to your computer.
-
-2\. Press \*\*Windows + X\*\*.
-
-3\. Select \*\*Device Manager\*\*.
-
-4\. Expand \*\*Ports (COM \& LPT)\*\*.
-
-5\. Note the COM port number.
-
-
-
-
-
-\###  Find your Device COM port 
-
-!\[Device Manager](./images/Devicemanager.png)  
-
-\*Here you can see all your connected device and connected PORT.\*
-
-
-
-\---
-
-
-
-\# Selecting Board and Port in Arduino IDE
-
-
+# Selecting Board and Port in Arduino IDE
 
 After identifying the COM port:
 
-
-
-1\. Open Arduino IDE.
-
-2\. Navigate to:
-
-
+1. Open Arduino IDE.
+2. Navigate to:
 
 ```text
-
 Tools → Board
-
 ```
 
-
-
-3\. Select the correct board.
-
-4\. Navigate to:
-
-
+3. Select the appropriate board.
+4. Navigate to:
 
 ```text
-
 Tools → Port
-
 ```
 
+5. Select the COM port observed in Device Manager.
 
+### Board and Port Selection
 
-5\. Select the COM port observed in Device Manager.
+![Board and Port Selection](./images/PortandDeviceSelect.png)
 
+---
 
+# Uploading the Arduino Program
 
-\## ArduinoIDE Tools
+Open the Arduino sketch and upload it to the controller.
 
+## Compile the Code
 
+Click the **Verify** button to compile the code.
 
-!\[Device Manager](./images/PortandDeviceSelect.png) 
+## Upload the Code
 
+Click the **Upload** button.
 
-
-\---
-
-
-
-\# Arduino Program Upload
-
-
-
-Open the Arduino sketch.
-
-
-
-\### Compile
-
-
-
-Click the Verify button.
-
-
-
-\### Upload
-
-
-
-Click the Upload button.
-
-
-
-Wait until:
-
-
+Wait until the following message appears:
 
 ```text
-
 Done Uploading
-
 ```
 
+### Arduino IDE
 
+![Arduino IDE](./images/arduinoIDE.png)
 
-appears.
+---
 
+# Hardware Setup
 
+The onboard LED connected to **GPIO2** is used as a visual indicator.
 
-\## Arduino IDE
-
-!\[Device Manager](./images/arduinoIDE.png) 
-
-
-
-\---
-
-
-
-\# Hardware Setup
-
-
-
-The onboard LED connected to GPIO2 is used as an indicator.
-
-
+### Working
 
 When a human is detected:
 
+* Python sends the value `'1'`
+* The controller receives the value
+* The onboard LED blinks
 
+### ESP32 Onboard LED (GPIO2)
 
-\* Python sends the value '1'
+![ESP32 GPIO2](./images/INBUILTLED\(GPIO2\).png)
 
-\* The controller receives the value
+---
 
-\* The onboard LED blinks
+# Running the Python Program
 
+Open the project in VS Code.
 
+## Configure the COM Port
 
-\## ESP32 
-
-!\[Device Manager](./images/INBUILTLED(GPIO2).png) 
-
-
-
-
-
-\---
-
-
-
-\# Running the Python Program
-
-
-
-Open VS Code.
-
-
-
-1\. Open the project folder.
-
-2\. Open HumanDetection.py.
-
-3\. Verify the COM port:
-
-
+Verify the COM port in the Python script:
 
 ```python
-
 ser = serial.Serial("COM7", 115200)
-
 ```
 
+Replace `COM7` with the COM port assigned to your controller.
 
+---
 
-Replace COM7 with your actual port.
+## Run the Program
 
-
-
-4\. Run the script.
-
-
-
-Command:
-
-
+Open the terminal and execute:
 
 ```bash
-
 python HumanDetection.py
-
 ```
 
+---
 
+# Output
 
-\---
+The webcam window will open and begin performing real-time human detection.
 
+## Human Detected
 
+* A bounding box is drawn around the detected person.
+* "HUMAN DETECTED" is displayed on the screen.
+* A serial signal is transmitted.
+* The onboard LED blinks.
 
-\# Output
+## No Human Detected
 
+* "NO HUMAN DETECTED" is displayed on the screen.
 
+### VS Code Output
 
-The webcam window opens.
+![VS Code](./images/VScode.png)
 
+---
 
-
-\### When a Human is Detected
-
-
-
-\* Bounding box is drawn.
-
-\* HUMAN DETECTED message appears.
-
-\* Serial signal is transmitted.
-
-\* LED blinks.
-
-
-
-\### When No Human is Detected
-
-
-
-\* NO HUMAN DETECTED message appears.
-
-
-
-\## VS CODE 
-
-!\[Device Manager](./images/VScode.png) 
-
-
-
-\---
-
-
-
-\# Project Workflow
-
-
+# Project Workflow
 
 ```text
-
 Webcam
-
-&#x20;  │
-
-&#x20;  ▼
-
+   │
+   ▼
 OpenCV Frame Capture
-
-&#x20;  │
-
-&#x20;  ▼
-
+   │
+   ▼
 YOLOv8 Detection
-
-&#x20;  │
-
-&#x20;  ▼
-
+   │
+   ▼
 Human Detected?
-
-&#x20;  │
-
-&#x20;┌─┴─┐
-
-&#x20;│Yes│
-
-&#x20;└─┬─┘
-
-&#x20;  │
-
+   │
+ ┌─┴─┐
+ │Yes│
+ └─┬─┘
+   │
+   ▼
 Send Serial Signal
-
-&#x20;  │
-
-&#x20;  ▼
-
+   │
+   ▼
 LED Blink
 
-
-
 No
-
-&#x20;│
-
-&#x20;▼
-
+ │
+ ▼
 Display "NO HUMAN DETECTED"
-
 ```
 
+---
 
+# Technologies Used
 
-\---
+* Python
+* OpenCV
+* YOLOv8
+* PySerial
+* Arduino IDE
+* Visual Studio Code
+* Computer Vision
+* Deep Learning
 
+---
 
+# Conclusion
 
-\# Technologies Used
-
-
-
-\* Python
-
-\* OpenCV
-
-\* YOLOv8
-
-\* PySerial
-
-\* Arduino IDE
-
-\* Visual Studio Code
-
-\* Computer Vision
-
-
-
-\---
-
-
-
-\# Conclusion
-
-
-
-This project successfully demonstrates real-time human detection using YOLOv8 and OpenCV. By integrating computer vision with serial communication, the system can detect human presence and trigger external actions, making it suitable for surveillance, automation, smart monitoring, and AI-based embedded applications.
-
-
-
+This project successfully demonstrates real-time human detection using YOLOv8 and OpenCV. By integrating computer vision with serial communication, the system can detect human presence and trigger external actions. The project serves as a practical example of combining Artificial Intelligence with Embedded Systems and can be extended for surveillance, automation, smart monitoring, and security applications.
